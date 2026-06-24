@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portage for Mac — Privacy Policy</title>
+  <meta name="description" content="Privacy policy for Portage, a macOS file-transfer client.">
+  <style>
+    :root {
+      --bg: #ffffff; --fg: #1b1b1f; --muted: #5a5a66; --rule: #e3e3e8;
+      --accent: #C42B1C; --card: #f7f7f9;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1b1b1f; --fg: #e9e9ee; --muted: #a0a0ad; --rule: #34343c;
+        --accent: #ff6f61; --card: #26262c;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg);
+      font: 17px/1.65 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 48px 22px 96px; }
+    header { border-bottom: 1px solid var(--rule); padding-bottom: 20px; margin-bottom: 28px; }
+    h1 { font-size: 2rem; margin: 0 0 6px; letter-spacing: -0.02em; }
+    h2 { font-size: 1.22rem; margin: 38px 0 10px; letter-spacing: -0.01em; }
+    h3 { font-size: 1.02rem; margin: 22px 0 6px; }
+    p, li { color: var(--fg); }
+    .muted { color: var(--muted); }
+    .eyebrow { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: .76rem; margin: 0 0 8px; }
+    .tldr { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 18px 20px; margin: 24px 0 8px; }
+    .tldr p { margin: 0; }
+    ul { padding-left: 1.25rem; }
+    li { margin: 6px 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { background: var(--card); border: 1px solid var(--rule); border-radius: 5px; padding: 1px 6px; font-size: .9em; }
+    footer { border-top: 1px solid var(--rule); margin-top: 48px; padding-top: 18px; color: var(--muted); font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">Portage for Mac</p>
+      <h1>Privacy Policy</h1>
+      <p class="muted">Last updated: June 24, 2026</p>
+    </header>
+
+    <div class="tldr">
+      <p><strong>The short version:</strong> Portage runs entirely on your own Mac. It does
+      <strong>not</strong> collect, transmit, or sell your personal data, and it has no analytics,
+      telemetry, ads, or user accounts. Your passwords and keys stay in the macOS Keychain on your
+      machine. The only network connections Portage makes are the ones <em>you</em> ask it to make.</p>
+    </div>
+
+    <p>This policy explains how <strong>Portage</strong> ("the app", "we", "us") handles your
+    information on macOS. Portage is a file-transfer client published by
+    <strong>Under a Crescent Moon</strong>. It is a self-contained, sandboxed desktop program that you
+    operate locally; it is not an online service.</p>
+
+    <h2>1. Information we collect about you</h2>
+    <p><strong>None.</strong> We do not operate any server that receives your data. Portage contains
+    no analytics, telemetry, crash reporting, advertising, or tracking, and it does not require an
+    account or sign-in. The developer never receives your files, credentials, browsing activity, or
+    usage statistics.</p>
+
+    <h2>2. Information Portage stores on your device</h2>
+    <p>To do its job, Portage saves the following <em>locally on your Mac only</em>. None of it is
+    sent to us or to any third party we control.</p>
+
+    <h3>Credentials and secrets</h3>
+    <ul>
+      <li>Passwords and SSH key passphrases you choose to save are stored in the
+        <strong>macOS Keychain</strong> — the operating system's encrypted secret store — under a
+        <code>Portage:</code> prefix.</li>
+      <li>Saved connection profiles store only a <strong>reference</strong> to a credential, never
+        the secret itself. Secrets are never written to Portage's configuration files.</li>
+    </ul>
+
+    <h3>Settings and connection details</h3>
+    <ul>
+      <li>Saved sites and preferences (host names, ports, usernames, folder paths, theme, etc.) are
+        stored in plain configuration files inside the app's sandbox container under
+        <code>~/Library/Containers/com.underacrescentmoon.portage</code>.</li>
+      <li>Folders you grant access to are remembered as macOS <strong>security-scoped bookmarks</strong>
+        so the app can reopen them on later launches — see below.</li>
+    </ul>
+    <p class="muted">You can delete any of this at any time using Keychain Access and by removing the
+    app's container folder.</p>
+
+    <h2>3. File access (App Sandbox)</h2>
+    <p>Portage runs in Apple's <strong>App Sandbox</strong>. It can only read or write local folders
+    that <strong>you explicitly grant</strong> through the standard macOS folder picker; that grant is
+    stored as a security-scoped bookmark on your device. Portage does not access your files otherwise.</p>
+
+    <h2>4. Network connections</h2>
+    <p>Portage only connects to destinations <strong>you</strong> provide or initiate:</p>
+    <ul>
+      <li><strong>Your servers.</strong> When you connect, browse, transfer, sync, or open a terminal,
+        Portage contacts the SFTP/SCP/SSH, FTP/FTPS, WebDAV, SMB, NFS, S3, Azure Blob, or HTTP(S) host
+        you entered, using the credentials you supplied. Those credentials go only to that host.</li>
+      <li><strong>Web downloads.</strong> When you download a file over HTTP(S), Portage contacts the
+        URL you provide.</li>
+    </ul>
+    <p>Portage makes no other "phone-home" connections. It bundles no external download engines and
+    performs no media extraction.</p>
+
+    <h2>5. How your information is shared</h2>
+    <p>We do not sell, rent, or share your information, because we never collect it. Data only moves
+    between your Mac and the destinations you explicitly choose.</p>
+
+    <h2>6. Children's privacy</h2>
+    <p>Portage is a general-purpose utility and is not directed at children. It does not knowingly
+    collect any information from anyone, including children under 13.</p>
+
+    <h2>7. Changes to this policy</h2>
+    <p>If this policy changes, the updated version will be posted at this address with a new "Last
+    updated" date.</p>
+
+    <h2>8. Contact</h2>
+    <p>Questions about this policy or about Portage:
+      <a href="mailto:hello@arinbakht.com">hello@arinbakht.com</a>.</p>
+
+    <footer>
+      Portage is published by Under a Crescent Moon. &copy; 2026. This page is the official privacy
+      policy referenced from the app's Mac App Store listing.
+    </footer>
+  </div>
+</body>
+</html>
